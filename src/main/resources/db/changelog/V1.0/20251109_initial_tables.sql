@@ -5,18 +5,17 @@ CREATE TABLE orders(
     id BIGINT PRIMARY KEY NOT NULL,
     user_id BIGINT NOT NULL,
     status VARCHAR(10) NOT NULL,
-    creation_date DATE NOT NULL,
-    CONSTRAINT fk_orders_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    creation_date DATE NOT NULL
 );
 
 CREATE TABLE items(
-    id PRIMARY KEY NOT NULL,
+    id BIGINT PRIMARY KEY NOT NULL,
     name VARCHAR(100) NOT NULL,
     price DECIMAL(10, 2) NOT NULL
 );
 
 CREATE TABLE order_items(
-    id PRIMARY KEY NOT NULL,
+    id BIGINT PRIMARY KEY NOT NULL,
     order_id BIGINT NOT NULL,
     item_id BIGINT NOT NULL,
     quantity INT NOT NULL,
